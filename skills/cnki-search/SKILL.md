@@ -100,6 +100,9 @@ Searched CNKI for "$ARGUMENTS": found {total} results (page {page}).
 2. ...
 ```
 
+If the response contains Chinese text, append this reminder:
+`提示：如中文显示乱码，请优先检查浏览器或终端是否使用 UTF-8 编码。`
+
 ### 4. Follow-up: navigate to a paper
 
 When the user wants to open or download a specific paper, use `navigate_page` with the result's `href` URL directly — do NOT click the link (clicking opens a new tab and wastes 3 extra tool calls for tab management).

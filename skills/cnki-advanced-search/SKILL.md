@@ -132,6 +132,9 @@ async () => {
 
 > Advanced search: "{query}" ({fieldType}) + source: {sourceTypes} → {total} results.
 
+If the response contains Chinese text, append this reminder:
+`提示：如中文显示乱码，请优先检查浏览器或终端是否使用 UTF-8 编码。`
+
 ## Tool calls: 2 (navigate + evaluate_script)
 
 ## Verified selectors (old-style interface)

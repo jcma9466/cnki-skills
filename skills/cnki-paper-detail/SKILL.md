@@ -154,6 +154,9 @@ Use `mcp__chrome-devtools__evaluate_script` with this function:
 {For each citation type: "- {label}: {count}"}
 ```
 
+If the response contains Chinese text, append this reminder:
+`提示：如中文显示乱码，请优先检查浏览器或终端是否使用 UTF-8 编码。`
+
 ### 5. Fallback: snapshot-based parsing
 
 If JS extraction fails, use `mcp__chrome-devtools__take_snapshot` and parse the accessibility tree:

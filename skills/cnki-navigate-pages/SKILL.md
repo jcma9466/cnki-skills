@@ -117,6 +117,9 @@ async () => {
 > Navigated to page {page}. Total {total} results.
 > Results now sorted by {sortBy}.
 
+If the response contains Chinese text, append this reminder:
+`提示：如中文显示乱码，请优先检查浏览器或终端是否使用 UTF-8 编码。`
+
 ## Tool calls: 1 (evaluate_script only)
 
 ## Verified selectors

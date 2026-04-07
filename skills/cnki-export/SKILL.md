@@ -136,6 +136,7 @@ The Python script handles both single paper `{}` and batch `[{}, {}, ...]` JSON 
 - Parsing ELEARNING format into Zotero item fields
 - Calling `POST http://127.0.0.1:23119/connector/saveItems`
 - Returns: 201 = success, 500 = error, 0 = Zotero not running
+- Always write JSON/RIS temp files with UTF-8 explicitly; do not rely on system default encoding
 
 ### 3. Report result
 
@@ -147,6 +148,7 @@ Single:
   期刊: {journal}
 
 GB/T 7714 引用: {gbt_citation}
+提示：中文输出、JSON/RIS 文件和 Zotero 导入链路请保持 UTF-8 编码；若浏览器、终端或 Zotero 中出现乱码，请先检查编码设置。
 ```
 
 Batch:
@@ -155,6 +157,7 @@ Batch:
   1. {title1} ({journal1})
   2. {title2} ({journal2})
   ...
+提示：中文输出、JSON/RIS 文件和 Zotero 导入链路请保持 UTF-8 编码；若浏览器、终端或 Zotero 中出现乱码，请先检查编码设置。
 ```
 
 ## Export API Reference
@@ -195,7 +198,9 @@ python "e:/cnki/.claude/skills/cnki-export/scripts/push_to_zotero.py" --list
 ## Important Notes
 
 - **Windows encoding:** Must use Python script, cannot pass Chinese JSON via bash/curl directly
+- **Browser/chat output:** When returning Chinese citations or status text, always append a UTF-8 reminder
 - **Zotero must be running:** `localhost:23119` requires Zotero desktop in background
+- **Zotero export:** If terminal output looks garbled, treat it as a display-encoding issue first; the JSON payload and API body must still be UTF-8
 - **Chinese authors:** Use `name` field (single field, not split), `creatorType: "author"`
 - **Batch export saves ~90% tool calls:** 9 papers: 33 calls → 3 calls
 - **CNKI Export API:** `filename` must be encrypted ID (`#export-id` or `input.cbItem` value), NOT `#paramfilename`

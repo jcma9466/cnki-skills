@@ -22,6 +22,9 @@ sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
 
 ZOTERO_API = 'http://127.0.0.1:23119/connector'
 HTTP_TIMEOUT = 15  # seconds, matching Zotero Connector extension
+ENCODING_WARNING = (
+    '提示：如果中文显示乱码，请优先检查终端、临时 JSON/RIS 文件和 Zotero 导入链路是否统一使用 UTF-8 编码。'
+)
 
 
 def zotero_request(endpoint, data=None, timeout=HTTP_TIMEOUT):
@@ -48,6 +51,14 @@ def zotero_request(endpoint, data=None, timeout=HTTP_TIMEOUT):
         return -1, {'error': f'请求超时 ({timeout}s)'}
 
 
+def print_encoding_warning(stream=None):
+    """Print a consistent encoding reminder for Chinese output."""
+    kwargs = {}
+    if stream is not None:
+        kwargs['file'] = stream
+    print(ENCODING_WARNING, **kwargs)
+
+
 def make_session_id(items):
     """Generate deterministic sessionID from item content (titles hash).
 
@@ -72,6 +83,7 @@ def list_collections():
     data = get_selected_collection()
     if not data:
         print('Error: 无法连接 Zotero。请确保 Zotero 桌面端已启动。')
+        print_encoding_warning()
         return
     print(f'当前选中分类: {data.get("name", "?")} (ID: {data.get("id", "?")})')
     print(f'文库: {data.get("libraryName", "?")}')
@@ -308,6 +320,7 @@ def main():
     status, _ = zotero_request('ping')
     if status == 0:
         print('Error: Zotero 未运行。请启动 Zotero 桌面端。')
+        print_encoding_warning()
         sys.exit(1)
 
     # Show current collection
@@ -330,8 +343,10 @@ def main():
         status, msg = save_items(paper_data['items'], paper_data.get('uri', ''))
         if status == 201:
             print(f'成功: {msg} ({len(paper_data["items"])} 篇)')
+            print_encoding_warning()
         else:
             print(f'失败: {msg}')
+            print_encoding_warning()
             sys.exit(1)
         return
     else:
@@ -356,6 +371,7 @@ def main():
 
     if not items:
         print('Error: 无有效论文数据。')
+        print_encoding_warning()
         sys.exit(1)
 
     # Collect attachment info and cookies from input
@@ -377,8 +393,10 @@ def main():
         print(f'成功: {msg} ({len(items)} 篇)')
         for item in items:
             print(f'  - {item.get("title", "?")}')
+        print_encoding_warning()
     else:
         print(f'失败: {msg}')
+        print_encoding_warning()
         sys.exit(1)
 
 

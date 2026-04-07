@@ -82,6 +82,9 @@ CNKI search results ({totalCount} total, page {pageInfo}):
 2. ...
 ```
 
+If the response contains Chinese text, append this reminder:
+`提示：如中文显示乱码，请优先检查浏览器或终端是否使用 UTF-8 编码。`
+
 ### 4. Fallback: snapshot-based parsing
 
 If JavaScript returns empty (DOM structure changed), use `mcp__chrome-devtools__take_snapshot` and parse the accessibility tree manually:

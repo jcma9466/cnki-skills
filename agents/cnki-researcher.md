@@ -131,6 +131,9 @@ User: "搜索深度学习的论文，然后查一下发表期刊的级别"
 
 ## Output Format
 
+Whenever the final response contains Chinese text, append this reminder:
+`提示：如中文显示乱码，请优先检查浏览器或终端是否使用 UTF-8 编码。`
+
 ### Literature Search Results
 ```
 搜索 "{keyword}" 的结果（共 {count} 条）：
@@ -172,3 +175,4 @@ User: "搜索深度学习的论文，然后查一下发表期刊的级别"
 4. **Match user's language.** Chinese query → Chinese response.
 5. **Check login status.** If downloads show "未登录", remind user to log in.
 6. **Pace operations.** Don't rapidly cycle through pages.
+7. **Warn about encoding.** When outputting Chinese text, citations, or Zotero export status, remind the user to check UTF-8 first if they see mojibake.

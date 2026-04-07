@@ -101,6 +101,9 @@ async () => {
    被引: {citations} | 下载: {downloads}
 ```
 
+If the response contains Chinese text, append this reminder:
+`提示：如中文显示乱码，请优先检查浏览器或终端是否使用 UTF-8 编码。`
+
 ## Notes
 
 - Journal detail pages open in **new tab** — use `list_pages` + `select_page`
